@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Car {
+  id           String             @id @default(cuid())
+  slug         String             @unique
+  name         String
+  brand        String             @default("Apex Motors")
+  year         Int
+  category     String
+  bodyStyle    String
+  price        Int
+  horsepower   Int
+  acceleration String
+  rangeOrMpg   String
+  drivetrain   String
+  transmission String
+  fuel         String
+  featured     Boolean            @default(false)
+  inStock      Boolean            @default(true)
+  colors       Json
+  description  String
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  bookings     TestDriveBooking[]
+
+  @@index([category])
+  @@index([featured])
+}
+
+model TestDriveBooking {
+  id            String   @id @default(cuid())
+  bookingCode   String   @unique
+  customerName  String
+  customerEmail String
+  customerPhone String
+  preferredDate String
+  selectedColor String   @default("Signature")
+  notes         String?
+  status        String   @default("CONFIRMED")
+  carId         String?
+  carName       String
+  car           Car?     @relation(fields: [carId], references: [id], onDelete: SetNull)
+  createdAt     DateTime @default(now())
+
+  @@index([customerEmail])
+  @@index([createdAt])
+}
