@@ -6,6 +6,22 @@ const prisma = new PrismaClient();
 async function main() {
   console.log("Seeding Indian Car Showroom PostgreSQL database...");
 
+  // Remove old fictional demo vehicles if present from an earlier seed
+  await prisma.car.deleteMany({
+    where: {
+      slug: {
+        in: [
+          "apex-volt-gt",
+          "apex-terra-x7",
+          "apex-strada-rs",
+          "apex-aura-s",
+          "apex-ion-suv",
+          "apex-monarch-l"
+        ]
+      }
+    }
+  });
+
   for (const car of DEFAULT_CARS) {
     const colorsJson: Prisma.InputJsonValue = car.colors.map((c) => ({
       name: c.name,

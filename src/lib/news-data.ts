@@ -45,7 +45,7 @@ export const AUTOMOTIVE_NEWS: NewsArticle[] = [
     author: "Aarav Mehta — EV Editor",
     publishedAt: "2026-12-03",
     readTime: "4 min read",
-    imageUrl: "/cars/nexon-ev.svg",
+    imageUrl: "/cars/nexon-ev.jpg",
     featured: true,
     tags: ["EV", "Charging", "Nexon EV", "BYD Seal"]
   },
@@ -102,7 +102,7 @@ export const AUTOMOTIVE_NEWS: NewsArticle[] = [
     author: "Riya Sen — Tech & Powertrain",
     publishedAt: "2026-11-28",
     readTime: "4 min read",
-    imageUrl: "/cars/grand-vitara.svg",
+    imageUrl: "/cars/grand-vitara.jpg",
     featured: false,
     tags: ["Hybrid", "Mileage", "Grand Vitara"]
   },
@@ -121,7 +121,7 @@ export const AUTOMOTIVE_NEWS: NewsArticle[] = [
     author: "Kabir Malhotra — Luxury Desk",
     publishedAt: "2026-11-25",
     readTime: "4 min read",
-    imageUrl: "/cars/bmw-3.svg",
+    imageUrl: "/cars/bmw-3.jpg",
     featured: false,
     tags: ["BMW", "Luxury Sedan", "Launches"]
   },

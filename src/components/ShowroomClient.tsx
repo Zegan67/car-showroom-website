@@ -71,6 +71,7 @@ export default function ShowroomClient({ initialCars, dataSource }: ShowroomClie
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("quarter");
   const [autoRotate, setAutoRotate] = useState(true);
   const [headlightsOn, setHeadlightsOn] = useState(true);
+  const [studioViewMode, setStudioViewMode] = useState<"3d" | "photo">("3d");
 
   // Inventory filter state
   const [conditionFilter, setConditionFilter] = useState<"ALL" | "NEW" | "USED">("ALL");
@@ -513,22 +514,50 @@ export default function ShowroomClient({ initialCars, dataSource }: ShowroomClie
                   </div>
                 </div>
 
-                <CarShowroom3D
-                  bodyStyle={studioCar.bodyStyle}
-                  colorHex={studioColorHex}
-                  autoRotate={autoRotate}
-                  headlightsOn={headlightsOn}
-                  cameraPreset={cameraPreset}
-                />
+                {studioViewMode === "3d" ? (
+                  <CarShowroom3D
+                    bodyStyle={studioCar.bodyStyle}
+                    colorHex={studioColorHex}
+                    autoRotate={autoRotate}
+                    headlightsOn={headlightsOn}
+                    cameraPreset={cameraPreset}
+                  />
+                ) : (
+                  <div className="canvas-frame">
+                    <img
+                      src={studioCar.imageUrl}
+                      alt={`${studioCar.year} ${studioCar.name}`}
+                      className="car-photo"
+                    />
+                    <div className="canvas-hint">Studio Photograph &bull; Switch to 3D Model to rotate 360°</div>
+                  </div>
+                )}
 
                 <div className="studio-controls">
                   <div className="camera-pills" role="group" aria-label="3D camera angles">
+                    <button
+                      type="button"
+                      className={`pill-btn ${studioViewMode === "3d" ? "active" : ""}`}
+                      onClick={() => setStudioViewMode("3d")}
+                    >
+                      3D Model
+                    </button>
+                    <button
+                      type="button"
+                      className={`pill-btn ${studioViewMode === "photo" ? "active" : ""}`}
+                      onClick={() => setStudioViewMode("photo")}
+                    >
+                      Real Photo
+                    </button>
                     {(["quarter", "side", "front", "rear"] as CameraPreset[]).map((preset) => (
                       <button
                         key={preset}
                         type="button"
-                        className={`pill-btn ${cameraPreset === preset ? "active" : ""}`}
-                        onClick={() => setCameraPreset(preset)}
+                        className={`pill-btn ${studioViewMode === "3d" && cameraPreset === preset ? "active" : ""}`}
+                        onClick={() => {
+                          setStudioViewMode("3d");
+                          setCameraPreset(preset);
+                        }}
                       >
                         {preset === "quarter"
                           ? "3/4 View"

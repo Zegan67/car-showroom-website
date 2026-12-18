@@ -50,7 +50,7 @@ export const DEFAULT_CARS: CarItem[] = [
     transmission: "Single-Speed Auto",
     fuel: "100% Electric",
     seating: 5,
-    imageUrl: "/cars/nexon-ev.svg",
+    imageUrl: "/cars/nexon-ev.jpg",
     featured: true,
     inStock: true,
     colors: [
@@ -110,7 +110,7 @@ export const DEFAULT_CARS: CarItem[] = [
     transmission: "e-CVT Strong Hybrid",
     fuel: "Strong Hybrid",
     seating: 5,
-    imageUrl: "/cars/grand-vitara.svg",
+    imageUrl: "/cars/grand-vitara.jpg",
     featured: false,
     inStock: true,
     colors: [
@@ -170,7 +170,7 @@ export const DEFAULT_CARS: CarItem[] = [
     transmission: "8-Speed Steptronic",
     fuel: "TwinPower Turbo Petrol",
     seating: 5,
-    imageUrl: "/cars/bmw-3.svg",
+    imageUrl: "/cars/bmw-3.jpg",
     featured: true,
     inStock: true,
     colors: [
@@ -278,6 +278,23 @@ function normalizeHighlights(value: unknown): string[] {
   return [];
 }
 
+function normalizeImageUrl(slug: string, rawUrl: string): string {
+  const bySlug = DEFAULT_CARS.find((c) => c.slug === slug)?.imageUrl;
+  if (rawUrl.endsWith(".svg") && bySlug) {
+    return bySlug;
+  }
+  return rawUrl || bySlug || "/cars/creta.jpg";
+}
+
+const LEGACY_DEMO_SLUGS = new Set([
+  "apex-volt-gt",
+  "apex-terra-x7",
+  "apex-strada-rs",
+  "apex-aura-s",
+  "apex-ion-suv",
+  "apex-monarch-l"
+]);
+
 export async function getShowroomCars(): Promise<{
   cars: CarItem[];
   source: "postgresql" | "seed-fallback";
@@ -293,11 +310,13 @@ export async function getShowroomCars(): Promise<{
       orderBy: [{ featured: "desc" }, { price: "asc" }]
     });
 
-    if (rows.length === 0) {
+    const realRows = rows.filter((row) => !LEGACY_DEMO_SLUGS.has(row.slug));
+
+    if (realRows.length === 0) {
       return { cars: DEFAULT_CARS, source: "seed-fallback" };
     }
 
-    const mapped: CarItem[] = rows.map((row) => ({
+    const mapped: CarItem[] = realRows.map((row) => ({
       id: row.id,
       slug: row.slug,
       name: row.name,
@@ -318,7 +337,7 @@ export async function getShowroomCars(): Promise<{
       mileageKm: row.mileageKm,
       city: row.city,
       ownerType: row.ownerType,
-      imageUrl: row.imageUrl,
+      imageUrl: normalizeImageUrl(row.slug, row.imageUrl),
       featured: row.featured,
       inStock: row.inStock,
       colors: normalizeColors(row.colors),
