@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="BMW 3 Series Gran Limousine Studio">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#070a10"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="365" rx="295" ry="24" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.55"/>
+  <ellipse cx="400" cy="355" rx="260" ry="18" fill="#000" opacity="0.68"/>
+  <path d="M105 322 L135 256 L245 190 L488 190 L615 248 L698 268 L700 322 Z" fill="url(#body)"/>
+  <path d="M256 202 L476 202 L580 248 L226 248 Z" fill="#090f1d" opacity="0.9"/>
+  <rect x="652" y="270" width="42" height="10" rx="5" fill="#bae6fd"/>
+  <rect x="108" y="268" width="24" height="10" rx="4" fill="#ef4444"/>
+  <circle cx="225" cy="322" r="46" fill="#0f172a" stroke="#64748b" stroke-width="8"/>
+  <circle cx="225" cy="322" r="24" fill="#dbeafe"/>
+  <circle cx="580" cy="322" r="46" fill="#0f172a" stroke="#64748b" stroke-width="8"/>
+  <circle cx="580" cy="322" r="24" fill="#dbeafe"/>
+</svg>

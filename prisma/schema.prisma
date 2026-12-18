@@ -13,24 +13,33 @@ model Car {
   name         String
   brand        String             @default("Apex Motors")
   year         Int
+  condition    String             @default("NEW")
   category     String
   bodyStyle    String
   price        Int
+  priceLabel   String             @default("")
   horsepower   Int
   acceleration String
   rangeOrMpg   String
   drivetrain   String
   transmission String
   fuel         String
+  seating      Int                @default(5)
+  mileageKm    Int?
+  city         String?
+  ownerType    String?
+  imageUrl     String             @default("/cars/creta.png")
   featured     Boolean            @default(false)
   inStock      Boolean            @default(true)
   colors       Json
+  highlights   Json               @default("[]")
   description  String
   createdAt    DateTime           @default(now())
   updatedAt    DateTime           @updatedAt
   bookings     TestDriveBooking[]
 
   @@index([category])
+  @@index([condition])
   @@index([featured])
 }
 
@@ -40,6 +49,7 @@ model TestDriveBooking {
   customerName  String
   customerEmail String
   customerPhone String
+  city          String   @default("Delhi NCR")
   preferredDate String
   selectedColor String   @default("Signature")
   notes         String?
@@ -50,5 +60,24 @@ model TestDriveBooking {
   createdAt     DateTime @default(now())
 
   @@index([customerEmail])
+  @@index([createdAt])
+}
+
+model SellCarRequest {
+  id             String   @id @default(cuid())
+  requestCode    String   @unique
+  sellerName     String
+  sellerPhone    String
+  city           String
+  brand          String
+  model          String
+  year           Int
+  fuel           String
+  kmDriven       Int
+  estimatedMin   Int
+  estimatedMax   Int
+  status         String   @default("PENDING_INSPECTION")
+  createdAt      DateTime @default(now())
+
   @@index([createdAt])
 }

@@ -13,35 +13,37 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://apex-motors-showroo
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Apex Motors | 3D Interactive Luxury & Electric Car Showroom",
-    template: "%s | Apex Motors"
+    default: "Apex Motors India | New Cars, On-Road Prices, 3D Showroom & Used Cars",
+    template: "%s | Apex Motors India"
   },
   description:
-    "Explore the 2026 Apex Motors collection in an interactive 3D WebGL showroom. Compare electric vehicles, SUVs, sedans, and sports coupes, calculate monthly EMI, and book a test drive online.",
+    "Explore new and certified used cars in India with live city-wise on-road prices, 360° interactive 3D showroom, side-by-side car comparison, EMI calculator, instant used car valuation, and online test drive booking.",
   keywords: [
-    "car showroom",
+    "new cars India",
+    "on road car price",
+    "car showroom India",
+    "buy and sell used cars",
     "3D car configurator",
-    "luxury cars",
-    "electric SUV",
-    "sports coupe",
-    "test drive booking",
-    "car financing calculator",
+    "Hyundai Creta price",
+    "Tata Nexon EV",
+    "Mahindra XUV700",
+    "car EMI calculator",
     "Apex Motors"
   ],
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: siteUrl,
-    siteName: "Apex Motors Showroom",
-    title: "Apex Motors | 3D Interactive Car Showroom",
+    siteName: "Apex Motors India",
+    title: "Apex Motors India | New Cars, On-Road Prices & 3D Showroom",
     description:
-      "Inspect 2026 electric, SUV, sedan, and sports models in real-time 3D and reserve your test drive online."
+      "Compare new & certified used cars in India, check city-wise on-road prices, inspect in 3D, and book a test drive."
   },
   twitter: {
     card: "summary_large_image",
-    title: "Apex Motors | 3D Car Showroom",
+    title: "Apex Motors India | 3D Car Showroom & Marketplace",
     description:
-      "Interactive 3D vehicle studio, instant EMI financing calculator, and online test drive booking."
+      "New cars, certified used cars, on-road price calculator, instant sell-car valuation & 3D studio."
   },
   robots: {
     index: true,

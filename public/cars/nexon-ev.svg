@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Tata Nexon EV Studio">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#133a4a"/>
+      <stop offset="100%" stop-color="#070a10"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="365" rx="290" ry="26" fill="none" stroke="#2dd4bf" stroke-width="3" opacity="0.5"/>
+  <ellipse cx="400" cy="355" rx="250" ry="18" fill="#000" opacity="0.65"/>
+  <path d="M125 320 L145 245 L235 170 L515 168 L625 232 L685 256 L690 322 Z" fill="url(#body)"/>
+  <path d="M245 182 L498 180 L590 232 L220 232 Z" fill="#0b1322" opacity="0.9"/>
+  <rect x="642" y="256" width="44" height="10" rx="5" fill="#a5f3fc"/>
+  <rect x="128" y="254" width="24" height="10" rx="4" fill="#f87171"/>
+  <circle cx="235" cy="322" r="48" fill="#0f172a" stroke="#64748b" stroke-width="8"/>
+  <circle cx="235" cy="322" r="24" fill="#cbd5e1"/>
+  <circle cx="570" cy="322" r="48" fill="#0f172a" stroke="#64748b" stroke-width="8"/>
+  <circle cx="570" cy="322" r="24" fill="#cbd5e1"/>
+</svg>

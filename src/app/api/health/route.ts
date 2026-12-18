@@ -18,28 +18,29 @@ export async function GET() {
 
   try {
     await prisma.$queryRaw`SELECT 1`;
-    const carCount = await prisma.car.count();
-    const bookingCount = await prisma.testDriveBooking.count();
+    const [carCount, bookingCount, sellCount] = await Promise.all([
+      prisma.car.count(),
+      prisma.testDriveBooking.count(),
+      prisma.sellCarRequest.count()
+    ]);
 
     return NextResponse.json({
       status: "ok",
       database: "connected",
       counts: {
         cars: carCount,
-        bookings: bookingCount
+        bookings: bookingCount,
+        sellRequests: sellCount
       },
       timestamp: new Date().toISOString()
     });
   } catch (error) {
     console.error("Health check database error:", error);
-    return NextResponse.json(
-      {
-        status: "degraded",
-        database: "error",
-        mode: "fallback_catalog",
-        timestamp: new Date().toISOString()
-      },
-      { status: 200 }
-    );
+    return NextResponse.json({
+      status: "degraded",
+      database: "error",
+      mode: "fallback_catalog",
+      timestamp: new Date().toISOString()
+    });
   }
 }

@@ -9,23 +9,24 @@ export default async function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AutoDealer",
-    name: "Apex Motors 3D Showroom",
+    name: "Apex Motors India",
     description:
-      "Luxury, electric, and performance vehicle showroom with interactive 3D studio and online test drive booking.",
+      "New & certified used car showroom in India with city-wise on-road prices, 3D WebGL configurator, EMI calculator, and instant car valuation.",
     url: process.env.NEXT_PUBLIC_SITE_URL || "https://apex-motors-showroom.vercel.app",
-    telephone: "+1-555-234-8910",
+    telephone: "+91-1800-200-4910",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "480 Horizon Boulevard, Suite 100",
-      addressCountry: "US"
+      addressLocality: "New Delhi",
+      addressCountry: "IN"
     },
     makesOffer: cars.map((car) => ({
       "@type": "Offer",
-      priceCurrency: "USD",
+      priceCurrency: "INR",
       price: car.price,
       itemOffered: {
         "@type": "Car",
         name: car.name,
+        brand: car.brand,
         modelDate: String(car.year),
         fuelType: car.fuel,
         driveWheelConfiguration: car.drivetrain

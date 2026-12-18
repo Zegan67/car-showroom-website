@@ -1,157 +1,248 @@
-import type { CarBodyStyle, CarColor, CarItem } from "@/types/car";
+import type { CarBodyStyle, CarColor, CarCondition, CarItem } from "@/types/car";
 import { getPrisma } from "./prisma";
 
 export const DEFAULT_CARS: CarItem[] = [
   {
-    id: "apex-volt-gt",
-    slug: "apex-volt-gt",
-    name: "Apex Volt GT",
-    brand: "Apex Motors",
+    id: "hyundai-creta-sxo",
+    slug: "hyundai-creta-sxo",
+    name: "Hyundai Creta SX(O)",
+    brand: "Hyundai",
     year: 2026,
+    condition: "NEW",
+    category: "SUV",
+    bodyStyle: "suv",
+    price: 1099000,
+    priceLabel: "₹10.99 - 20.15 Lakh",
+    horsepower: 158,
+    acceleration: "8.9s",
+    rangeOrMpg: "18.4 kmpl",
+    drivetrain: "FWD",
+    transmission: "7-Speed DCT / 6-MT",
+    fuel: "Petrol / Diesel",
+    seating: 5,
+    imageUrl: "/cars/creta.jpg",
+    featured: true,
+    inStock: true,
+    colors: [
+      { name: "Atlas White", hex: "#e2e8f0" },
+      { name: "Abyss Black", hex: "#1e293b" },
+      { name: "Robust Emerald", hex: "#0f766e" }
+    ],
+    highlights: ["Level 2 ADAS", "Dual 10.25\" Screens", "Panoramic Sunroof", "Ventilated Seats"],
+    description:
+      "India's best-selling midsize SUV featuring Level 2 ADAS, Bose 8-speaker audio, panoramic sunroof, and turbo-petrol performance."
+  },
+  {
+    id: "tata-nexon-ev",
+    slug: "tata-nexon-ev",
+    name: "Tata Nexon EV Empowered+",
+    brand: "Tata Motors",
+    year: 2026,
+    condition: "NEW",
+    category: "Electric",
+    bodyStyle: "suv",
+    price: 1249000,
+    priceLabel: "₹12.49 - 17.19 Lakh",
+    horsepower: 143,
+    acceleration: "8.9s",
+    rangeOrMpg: "465 km Range",
+    drivetrain: "FWD Electric",
+    transmission: "Single-Speed Auto",
+    fuel: "100% Electric",
+    seating: 5,
+    imageUrl: "/cars/nexon-ev.svg",
+    featured: true,
+    inStock: true,
+    colors: [
+      { name: "Empowered Oxide", hex: "#0d9488" },
+      { name: "Pristine White", hex: "#f1f5f9" },
+      { name: "Intensi Teal", hex: "#0284c7" }
+    ],
+    highlights: ["5-Star Bharat NCAP", "45 kWh Battery", "V2L Vehicle-to-Load", "360° Camera"],
+    description:
+      "5-Star Bharat NCAP certified electric SUV with Arcade.ev infotainment, fast DC charging (10-80% in 40 min), and V2V/V2L power."
+  },
+  {
+    id: "mahindra-xuv700",
+    slug: "mahindra-xuv700",
+    name: "Mahindra XUV700 AX7L",
+    brand: "Mahindra",
+    year: 2026,
+    condition: "NEW",
+    category: "SUV",
+    bodyStyle: "suv",
+    price: 1399000,
+    priceLabel: "₹13.99 - 25.14 Lakh",
+    horsepower: 197,
+    acceleration: "8.4s",
+    rangeOrMpg: "16.5 kmpl",
+    drivetrain: "AWD / FWD",
+    transmission: "6-Speed Torque Converter",
+    fuel: "Petrol / Diesel",
+    seating: 7,
+    imageUrl: "/cars/xuv700.jpg",
+    featured: true,
+    inStock: true,
+    colors: [
+      { name: "Midnight Black", hex: "#1d4ed8" },
+      { name: "Everest White", hex: "#cbd5e1" },
+      { name: "Blaze Red", hex: "#b91c1c" }
+    ],
+    highlights: ["7-Seater Luxury", "200 PS mStallion", "Skyroof Panoramic", "Sony 3D Audio"],
+    description:
+      "Flagship 7-seater SUV combining mStallion 200 PS performance, AdrenoX connected cabin, and available All-Wheel Drive."
+  },
+  {
+    id: "maruti-grand-vitara",
+    slug: "maruti-grand-vitara",
+    name: "Maruti Grand Vitara Alpha+",
+    brand: "Maruti Suzuki",
+    year: 2026,
+    condition: "NEW",
+    category: "SUV",
+    bodyStyle: "suv",
+    price: 1099000,
+    priceLabel: "₹10.99 - 19.93 Lakh",
+    horsepower: 114,
+    acceleration: "10.2s",
+    rangeOrMpg: "27.97 kmpl",
+    drivetrain: "AllGrip AWD / FWD",
+    transmission: "e-CVT Strong Hybrid",
+    fuel: "Strong Hybrid",
+    seating: 5,
+    imageUrl: "/cars/grand-vitara.svg",
+    featured: false,
+    inStock: true,
+    colors: [
+      { name: "Splendid Silver", hex: "#94a3b8" },
+      { name: "Nexa Blue", hex: "#1e40af" },
+      { name: "Opulent Red", hex: "#dc2626" }
+    ],
+    highlights: ["27.97 kmpl Hybrid", "Head-Up Display", "Suzuki AllGrip AWD", "Wireless CarPlay"],
+    description:
+      "Ultra-efficient strong hybrid SUV built for Indian cities and highways with EV-only silent cruising and panoramic sunroof."
+  },
+  {
+    id: "toyota-fortuner-legender",
+    slug: "toyota-fortuner-legender",
+    name: "Toyota Fortuner Legender",
+    brand: "Toyota",
+    year: 2026,
+    condition: "NEW",
+    category: "SUV",
+    bodyStyle: "suv",
+    price: 4366000,
+    priceLabel: "₹33.43 - 51.44 Lakh",
+    horsepower: 201,
+    acceleration: "9.8s",
+    rangeOrMpg: "14.2 kmpl",
+    drivetrain: "4x4 Low-Range",
+    transmission: "6-Speed Automatic",
+    fuel: "2.8L Diesel",
+    seating: 7,
+    imageUrl: "/cars/fortuner.jpg",
+    featured: true,
+    inStock: true,
+    colors: [
+      { name: "Attitude Black", hex: "#111827" },
+      { name: "Platinum White", hex: "#e2e8f0" },
+      { name: "Sparkling Bronze", hex: "#78350f" }
+    ],
+    highlights: ["500 Nm Torque", "4x4 Diff Lock", "JBL 11-Speaker", "Kick-Sensor Tailgate"],
+    description:
+      "India's undisputed full-size 7-seater SUV benchmark with 500 Nm 2.8L diesel engine, ladder-frame toughness, and unmatched resale."
+  },
+  {
+    id: "bmw-3-series-gl",
+    slug: "bmw-3-series-gl",
+    name: "BMW 3 Series Gran Limousine",
+    brand: "BMW",
+    year: 2026,
+    condition: "NEW",
+    category: "Sedan",
+    bodyStyle: "sedan",
+    price: 6060000,
+    priceLabel: "₹60.60 Lakh",
+    horsepower: 255,
+    acceleration: "6.2s",
+    rangeOrMpg: "15.3 kmpl",
+    drivetrain: "Rear-Wheel Drive",
+    transmission: "8-Speed Steptronic",
+    fuel: "TwinPower Turbo Petrol",
+    seating: 5,
+    imageUrl: "/cars/bmw-3.svg",
+    featured: true,
+    inStock: true,
+    colors: [
+      { name: "Tanzanite Blue", hex: "#1d4ed8" },
+      { name: "Mineral White", hex: "#f1f5f9" },
+      { name: "Carbon Black", hex: "#1f2937" }
+    ],
+    highlights: ["Long-Wheelbase Rear", "Curved Display OS 8.5", "Harman Kardon", "M Sport Package"],
+    description:
+      "Extended-wheelbase luxury sport sedan crafted for executive rear legroom and razor-sharp Rear-Wheel Drive dynamics."
+  },
+  {
+    id: "byd-seal-performance",
+    slug: "byd-seal-performance",
+    name: "BYD Seal Performance AWD",
+    brand: "BYD",
+    year: 2026,
+    condition: "NEW",
     category: "Electric",
     bodyStyle: "sports",
-    price: 84900,
-    horsepower: 670,
-    acceleration: "3.1s",
-    rangeOrMpg: "340 mi Range",
+    price: 5300000,
+    priceLabel: "₹41.00 - 53.00 Lakh",
+    horsepower: 523,
+    acceleration: "3.8s",
+    rangeOrMpg: "580 km Range",
     drivetrain: "Dual-Motor AWD",
     transmission: "Single-Speed Direct",
     fuel: "100% Electric",
-    featured: true,
-    inStock: true,
-    colors: [
-      { name: "Cobalt Blue", hex: "#2563eb" },
-      { name: "Obsidian Black", hex: "#1e293b" },
-      { name: "Glacier Silver", hex: "#94a3b8" },
-      { name: "Crimson Red", hex: "#dc2626" }
-    ],
-    description:
-      "Flagship electric grand tourer featuring adaptive air suspension, carbon-ceramic brakes, and 800V ultra-fast charging."
-  },
-  {
-    id: "apex-terra-x7",
-    slug: "apex-terra-x7",
-    name: "Apex Terra X7",
-    brand: "Apex Motors",
-    year: 2026,
-    category: "SUV",
-    bodyStyle: "suv",
-    price: 72500,
-    horsepower: 455,
-    acceleration: "4.6s",
-    rangeOrMpg: "28 MPG Combined",
-    drivetrain: "Intelligent AWD",
-    transmission: "8-Speed Automatic",
-    fuel: "Twin-Turbo Hybrid",
-    featured: true,
-    inStock: true,
-    colors: [
-      { name: "Emerald Pine", hex: "#0f766e" },
-      { name: "Pearl White", hex: "#cbd5e1" },
-      { name: "Graphite Gray", hex: "#475569" }
-    ],
-    description:
-      "Three-row luxury hybrid SUV combining quiet cabin acoustics, panoramic skyroof, and confident all-weather traction."
-  },
-  {
-    id: "apex-strada-rs",
-    slug: "apex-strada-rs",
-    name: "Apex Strada RS",
-    brand: "Apex Motors",
-    year: 2026,
-    category: "Sports",
-    bodyStyle: "sports",
-    price: 112000,
-    horsepower: 710,
-    acceleration: "2.8s",
-    rangeOrMpg: "21 MPG Combined",
-    drivetrain: "Rear-Biased AWD",
-    transmission: "7-Speed Dual-Clutch",
-    fuel: "Twin-Turbo V8",
+    seating: 5,
+    imageUrl: "/cars/byd-seal.jpg",
     featured: true,
     inStock: true,
     colors: [
       { name: "Crimson Red", hex: "#dc2626" },
-      { name: "Solar Amber", hex: "#d97706" },
-      { name: "Carbon Slate", hex: "#334155" }
+      { name: "Atlantis Gray", hex: "#475569" },
+      { name: "Arctic Blue", hex: "#2563eb" }
     ],
+    highlights: ["0-100 in 3.8s", "82.5 kWh Blade Battery", "Rotating 15.6\" Screen", "5-Star Euro NCAP"],
     description:
-      "Track-calibrated coupe with active rear aerodynamics, forged aluminum wheels, and titanium exhaust acoustics."
+      "Supercar-quick electric sports sedan featuring cell-to-body Blade Battery safety and 580 km single-charge range."
   },
   {
-    id: "apex-aura-s",
-    slug: "apex-aura-s",
-    name: "Apex Aura S",
-    brand: "Apex Motors",
-    year: 2026,
-    category: "Sedan",
-    bodyStyle: "sedan",
-    price: 54900,
-    horsepower: 340,
-    acceleration: "4.9s",
-    rangeOrMpg: "34 MPG Combined",
-    drivetrain: "RWD / AWD",
-    transmission: "8-Speed Sport Auto",
-    fuel: "Mild-Hybrid Inline-6",
-    featured: false,
-    inStock: true,
-    colors: [
-      { name: "Midnight Blue", hex: "#1d4ed8" },
-      { name: "Titanium", hex: "#64748b" },
-      { name: "Warm Sand", hex: "#a8a29e" }
-    ],
-    description:
-      "Executive sport sedan engineered for effortless highway cruising with acoustic laminated glass and head-up display."
-  },
-  {
-    id: "apex-ion-suv",
-    slug: "apex-ion-suv",
-    name: "Apex Ion E-SUV",
-    brand: "Apex Motors",
-    year: 2026,
-    category: "Electric",
+    id: "mercedes-glc-used-2023",
+    slug: "mercedes-glc-used-2023",
+    name: "Mercedes-Benz GLC 300 4MATIC",
+    brand: "Mercedes-Benz",
+    year: 2023,
+    condition: "USED",
+    category: "SUV",
     bodyStyle: "suv",
-    price: 68400,
-    horsepower: 510,
-    acceleration: "3.9s",
-    rangeOrMpg: "315 mi Range",
-    drivetrain: "Dual-Motor AWD",
-    transmission: "Single-Speed Direct",
-    fuel: "100% Electric",
+    price: 5850000,
+    priceLabel: "₹58.50 Lakh (Certified Used)",
+    horsepower: 258,
+    acceleration: "6.2s",
+    rangeOrMpg: "14.7 kmpl",
+    drivetrain: "4MATIC AWD",
+    transmission: "9G-TRONIC Auto",
+    fuel: "Petrol Mild-Hybrid",
+    seating: 5,
+    mileageKm: 14200,
+    city: "Mumbai",
+    ownerType: "1st Owner",
+    imageUrl: "/cars/glc-used.jpg",
     featured: false,
     inStock: true,
     colors: [
-      { name: "Arctic Ice", hex: "#60a5fa" },
-      { name: "Deep Charcoal", hex: "#374151" },
-      { name: "Forest Teal", hex: "#0d9488" }
+      { name: "Selenite Grey", hex: "#64748b" },
+      { name: "Obsidian Black", hex: "#1e293b" }
     ],
+    highlights: ["200-Point Certified", "14,200 km Driven", "1st Owner Mumbai", "1-Year Warranty"],
     description:
-      "Zero-emission family SUV with bi-directional home power backup, spacious flat floor, and hands-free highway assist."
-  },
-  {
-    id: "apex-monarch-l",
-    slug: "apex-monarch-l",
-    name: "Apex Monarch L",
-    brand: "Apex Motors",
-    year: 2026,
-    category: "Sedan",
-    bodyStyle: "sedan",
-    price: 89500,
-    horsepower: 490,
-    acceleration: "4.2s",
-    rangeOrMpg: "29 MPG Combined",
-    drivetrain: "All-Wheel Drive",
-    transmission: "9-Speed Automatic",
-    fuel: "Plug-In Hybrid",
-    featured: false,
-    inStock: true,
-    colors: [
-      { name: "Royal Indigo", hex: "#4338ca" },
-      { name: "Obsidian Black", hex: "#1e293b" },
-      { name: "Champagne", hex: "#b45309" }
-    ],
-    description:
-      "Chauffeur-grade flagship sedan offering reclining rear lounge seating, 52-mile electric commute mode, and active ride control."
+      "CarDekho-style Certified Pre-Owned luxury SUV with full authorized service history, zero accident record, and 1-year powertrain warranty."
   }
 ];
 
@@ -162,18 +253,29 @@ function normalizeBodyStyle(value: string): CarBodyStyle {
   return "sedan";
 }
 
+function normalizeCondition(value: string): CarCondition {
+  return value === "USED" ? "USED" : "NEW";
+}
+
 function normalizeColors(value: unknown): CarColor[] {
   if (Array.isArray(value) && value.length > 0) {
-    return value
-      .filter(
-        (item): item is CarColor =>
-          typeof item === "object" &&
-          item !== null &&
-          typeof (item as CarColor).name === "string" &&
-          typeof (item as CarColor).hex === "string"
-      );
+    const valid = value.filter(
+      (item): item is CarColor =>
+        typeof item === "object" &&
+        item !== null &&
+        typeof (item as CarColor).name === "string" &&
+        typeof (item as CarColor).hex === "string"
+    );
+    if (valid.length > 0) return valid;
   }
   return [{ name: "Cobalt Blue", hex: "#2563eb" }];
+}
+
+function normalizeHighlights(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value.filter((item): item is string => typeof item === "string");
+  }
+  return [];
 }
 
 export async function getShowroomCars(): Promise<{
@@ -201,18 +303,26 @@ export async function getShowroomCars(): Promise<{
       name: row.name,
       brand: row.brand,
       year: row.year,
+      condition: normalizeCondition(row.condition),
       category: row.category,
       bodyStyle: normalizeBodyStyle(row.bodyStyle),
       price: row.price,
+      priceLabel: row.priceLabel,
       horsepower: row.horsepower,
       acceleration: row.acceleration,
       rangeOrMpg: row.rangeOrMpg,
       drivetrain: row.drivetrain,
       transmission: row.transmission,
       fuel: row.fuel,
+      seating: row.seating,
+      mileageKm: row.mileageKm,
+      city: row.city,
+      ownerType: row.ownerType,
+      imageUrl: row.imageUrl,
       featured: row.featured,
       inStock: row.inStock,
       colors: normalizeColors(row.colors),
+      highlights: normalizeHighlights(row.highlights),
       description: row.description
     }));
 

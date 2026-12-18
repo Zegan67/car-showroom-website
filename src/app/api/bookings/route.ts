@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 const bookingSchema = z.object({
   customerName: z.string().trim().min(2, "Please enter your full name").max(80),
   customerEmail: z.string().trim().email("Please enter a valid email address"),
-  customerPhone: z.string().trim().min(7, "Please enter a valid phone number").max(25),
+  customerPhone: z.string().trim().min(8, "Please enter a valid mobile number").max(25),
+  city: z.string().trim().min(2).max(50).default("Delhi NCR"),
   preferredDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Please pick a valid date"),
   carSlugOrId: z.string().min(1, "Please choose a vehicle"),
   selectedColor: z.string().trim().max(40).optional(),
@@ -57,6 +58,7 @@ export async function POST(request: NextRequest) {
             customerName: data.customerName,
             customerEmail: data.customerEmail,
             customerPhone: data.customerPhone,
+            city: data.city,
             preferredDate: data.preferredDate,
             selectedColor: data.selectedColor || "Signature",
             notes: data.notes || null,
@@ -70,6 +72,7 @@ export async function POST(request: NextRequest) {
             booking: {
               bookingCode: saved.bookingCode,
               carName: saved.carName,
+              city: saved.city,
               preferredDate: saved.preferredDate,
               customerName: saved.customerName,
               persistedTo: "postgresql"
@@ -87,6 +90,7 @@ export async function POST(request: NextRequest) {
         booking: {
           bookingCode,
           carName: matchedCar.name,
+          city: data.city,
           preferredDate: data.preferredDate,
           customerName: data.customerName,
           persistedTo: "demo-preview"
@@ -116,15 +120,7 @@ export async function GET() {
   try {
     const recent = await prisma.testDriveBooking.findMany({
       orderBy: { createdAt: "desc" },
-      take: 10,
-      select: {
-        bookingCode: true,
-        carName: true,
-        preferredDate: true,
-        selectedColor: true,
-        status: true,
-        createdAt: true
-      }
+      take: 25
     });
 
     return NextResponse.json({
@@ -135,5 +131,38 @@ export async function GET() {
   } catch (error) {
     console.error("Failed to fetch bookings:", error);
     return NextResponse.json({ bookings: [], total: 0, source: "error" });
+  }
+}
+
+const patchBookingSchema = z.object({
+  id: z.string().min(1),
+  status: z.enum(["CONFIRMED", "COMPLETED", "CANCELLED"])
+});
+
+export async function PATCH(request: NextRequest) {
+  const prisma = getPrisma();
+  if (!prisma) {
+    return NextResponse.json(
+      { error: "PostgreSQL DATABASE_URL is not configured." },
+      { status: 503 }
+    );
+  }
+
+  try {
+    const body = await request.json();
+    const parsed = patchBookingSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid status update" }, { status: 400 });
+    }
+
+    const updated = await prisma.testDriveBooking.update({
+      where: { id: parsed.data.id },
+      data: { status: parsed.data.status }
+    });
+
+    return NextResponse.json({ booking: updated });
+  } catch (error) {
+    console.error("Booking update failed:", error);
+    return NextResponse.json({ error: "Unable to update booking status" }, { status: 500 });
   }
 }

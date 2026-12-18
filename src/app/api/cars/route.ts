@@ -8,21 +8,26 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const category = searchParams.get("category") ?? "All";
+  const condition = searchParams.get("condition") ?? "ALL";
   const search = (searchParams.get("search") ?? "").trim().toLowerCase();
   const sort = searchParams.get("sort") ?? "featured";
 
   const { cars, source } = await getShowroomCars();
 
   const filtered = cars.filter((car) => {
-    const matchesCategory = category === "All" || car.category.toLowerCase() === category.toLowerCase();
+    const matchesCondition =
+      condition === "ALL" || car.condition.toUpperCase() === condition.toUpperCase();
+    const matchesCategory =
+      category === "All" || car.category.toLowerCase() === category.toLowerCase();
     const matchesSearch =
       !search ||
       car.name.toLowerCase().includes(search) ||
+      car.brand.toLowerCase().includes(search) ||
       car.category.toLowerCase().includes(search) ||
       car.fuel.toLowerCase().includes(search) ||
       car.drivetrain.toLowerCase().includes(search);
 
-    return matchesCategory && matchesSearch;
+    return matchesCondition && matchesCategory && matchesSearch;
   });
 
   filtered.sort((a, b) => {
@@ -42,17 +47,24 @@ export async function GET(request: NextRequest) {
 const createCarSchema = z.object({
   slug: z.string().min(2).max(80),
   name: z.string().min(2).max(100),
-  brand: z.string().min(2).max(60).default("Apex Motors"),
-  year: z.number().int().min(2020).max(2030),
+  brand: z.string().min(2).max(60),
+  year: z.number().int().min(2015).max(2030),
+  condition: z.enum(["NEW", "USED"]).default("NEW"),
   category: z.enum(["Electric", "SUV", "Sedan", "Sports"]),
   bodyStyle: z.enum(["sports", "suv", "sedan"]),
   price: z.number().int().positive(),
+  priceLabel: z.string().min(2).max(60).optional(),
   horsepower: z.number().int().positive(),
-  acceleration: z.string().min(2).max(20),
+  acceleration: z.string().min(2).max(20).default("8.5s"),
   rangeOrMpg: z.string().min(2).max(40),
-  drivetrain: z.string().min(2).max(50),
+  drivetrain: z.string().min(2).max(50).default("FWD"),
   transmission: z.string().min(2).max(50),
   fuel: z.string().min(2).max(50),
+  seating: z.number().int().min(2).max(9).default(5),
+  mileageKm: z.number().int().nonnegative().nullable().optional(),
+  city: z.string().max(40).nullable().optional(),
+  ownerType: z.string().max(30).nullable().optional(),
+  imageUrl: z.string().min(1).default("/cars/creta.jpg"),
   featured: z.boolean().default(false),
   colors: z
     .array(
@@ -61,7 +73,9 @@ const createCarSchema = z.object({
         hex: z.string().regex(/^#[0-9a-fA-F]{6}$/)
       })
     )
-    .min(1),
+    .min(1)
+    .default([{ name: "Pearl White", hex: "#e2e8f0" }]),
+  highlights: z.array(z.string()).default([]),
   description: z.string().min(10).max(600)
 });
 
@@ -80,13 +94,23 @@ export async function POST(request: NextRequest) {
 
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid vehicle payload", details: parsed.error.flatten() },
+        { error: parsed.error.issues[0]?.message ?? "Invalid vehicle payload" },
         { status: 400 }
       );
     }
 
+    const d = parsed.data;
+    const priceLabel =
+      d.priceLabel ||
+      (d.price >= 10000000
+        ? `₹${(d.price / 10000000).toFixed(2)} Cr`
+        : `₹${(d.price / 100000).toFixed(2)} Lakh`);
+
     const created = await prisma.car.create({
-      data: parsed.data
+      data: {
+        ...d,
+        priceLabel
+      }
     });
 
     return NextResponse.json({ car: created }, { status: 201 });
