@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Car, Database, RefreshCw } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Car, Database, RefreshCw, Wrench } from "lucide-react";
 import { formatInrShort } from "@/lib/format-inr";
+
+export type DbStatus = "connected" | "needs_setup" | "missing_env" | "connection_error";
 
 export interface AdminBookingRow {
   id: string;
@@ -31,21 +34,29 @@ export interface AdminSellRow {
 }
 
 interface AdminDashboardClientProps {
-  dbConnected: boolean;
+  dbStatus: DbStatus;
+  dbErrorDetail: string | null;
   initialBookings: AdminBookingRow[];
   initialSellRequests: AdminSellRow[];
   carCount: number;
 }
 
 export default function AdminDashboardClient({
-  dbConnected,
+  dbStatus,
+  dbErrorDetail,
   initialBookings,
   initialSellRequests,
   carCount
 }: AdminDashboardClientProps) {
+  const router = useRouter();
   const [bookings, setBookings] = useState<AdminBookingRow[]>(initialBookings);
   const [sellRequests, setSellRequests] = useState<AdminSellRow[]>(initialSellRequests);
   const [refreshing, setRefreshing] = useState(false);
+  const [settingUp, setSettingUp] = useState(false);
+  const [setupMessage, setSetupMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   async function refreshData() {
     setRefreshing(true);
@@ -55,8 +66,28 @@ export default function AdminDashboardClient({
       const sData = await sRes.json();
       if (Array.isArray(bData.bookings)) setBookings(bData.bookings);
       if (Array.isArray(sData.requests)) setSellRequests(sData.requests);
+      router.refresh();
     } finally {
       setRefreshing(false);
+    }
+  }
+
+  async function runDatabaseSetup() {
+    setSettingUp(true);
+    setSetupMessage(null);
+    try {
+      const res = await fetch("/api/admin/setup", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        setSetupMessage({ type: "error", text: data.error || "Database setup failed." });
+        return;
+      }
+      setSetupMessage({ type: "success", text: data.message });
+      await refreshData();
+    } catch {
+      setSetupMessage({ type: "error", text: "Network error while initializing database." });
+    } finally {
+      setSettingUp(false);
     }
   }
 
@@ -84,21 +115,74 @@ export default function AdminDashboardClient({
           <h1>Dealer Admin Dashboard</h1>
         </div>
 
-        <button
-          type="button"
-          className="btn btn-primary btn-sm"
-          onClick={refreshData}
-          disabled={refreshing}
-        >
-          <RefreshCw size={14} /> {refreshing ? "Refreshing..." : "Refresh PostgreSQL Data"}
-        </button>
+        <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
+          {(dbStatus === "connected" || dbStatus === "needs_setup") && (
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={runDatabaseSetup}
+              disabled={settingUp}
+            >
+              <Wrench size={14} /> {settingUp ? "Syncing..." : "Sync DB Tables & 8 Cars"}
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={refreshData}
+            disabled={refreshing}
+          >
+            <RefreshCw size={14} /> {refreshing ? "Refreshing..." : "Refresh PostgreSQL Data"}
+          </button>
+        </div>
       </div>
 
-      {!dbConnected && (
+      {dbStatus === "missing_env" && (
         <div className="form-feedback error" style={{ marginBottom: "1.5rem" }}>
-          PostgreSQL <code>DATABASE_URL</code> is not connected yet. Add <code>DATABASE_URL</code>{" "}
-          in Vercel / <code>.env</code> and run <code>npx prisma db push && npm run db:seed</code>{" "}
-          to manage live bookings and sell requests here.
+          <strong>DATABASE_URL is missing in Vercel Environment Variables.</strong>
+          <div style={{ marginTop: "0.45rem" }}>
+            Open <strong>Vercel Dashboard → Your Project → Storage → Create Database (Neon Postgres)</strong>{" "}
+            (or add <code>DATABASE_URL</code> in <strong>Settings → Environment Variables</strong>), then{" "}
+            <strong>Redeploy</strong>.
+          </div>
+        </div>
+      )}
+
+      {dbStatus === "connection_error" && (
+        <div className="form-feedback error" style={{ marginBottom: "1.5rem" }}>
+          <strong>DATABASE_URL is set, but PostgreSQL could not be reached.</strong>
+          <div style={{ marginTop: "0.4rem" }}>
+            Verify your active Neon connection string in <strong>Vercel → Settings → Environment Variables</strong>{" "}
+            (and local <code>.env</code>) and redeploy.
+          </div>
+          {dbErrorDetail && (
+            <div style={{ marginTop: "0.45rem", fontSize: "0.8rem", opacity: 0.9 }}>
+              Detail: {dbErrorDetail}
+            </div>
+          )}
+        </div>
+      )}
+
+      {dbStatus === "needs_setup" && (
+        <div className="card" style={{ marginBottom: "1.5rem", borderColor: "rgba(56, 189, 248, 0.45)" }}>
+          <h3 style={{ marginBottom: "0.4rem" }}>PostgreSQL Connected — Ready to Initialize Tables</h3>
+          <p style={{ color: "var(--text-muted)", marginTop: 0 }}>
+            Your <code>DATABASE_URL</code> is connected, but the showroom tables or new columns have not been created yet. Click below to create the tables and seed all 8 real cars directly from Vercel.
+          </p>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={runDatabaseSetup}
+            disabled={settingUp}
+          >
+            <Wrench size={14} /> {settingUp ? "Initializing PostgreSQL..." : "Initialize PostgreSQL Tables & Seed Cars Now"}
+          </button>
+        </div>
+      )}
+
+      {setupMessage && (
+        <div className={`form-feedback ${setupMessage.type}`} style={{ marginBottom: "1.5rem" }}>
+          {setupMessage.text}
         </div>
       )}
 
