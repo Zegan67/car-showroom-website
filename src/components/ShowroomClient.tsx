@@ -208,6 +208,7 @@ export default function ShowroomClient({ initialCars, dataSource }: ShowroomClie
 
   function inspectIn3D(car: CarItem) {
     setStudioCarId(car.id);
+    setStudioViewMode("3d");
     setCameraPreset("quarter");
     document.getElementById("studio-3d")?.scrollIntoView({ behavior: "smooth" });
   }
@@ -516,6 +517,8 @@ export default function ShowroomClient({ initialCars, dataSource }: ShowroomClie
 
                 {studioViewMode === "3d" ? (
                   <CarShowroom3D
+                    carName={studioCar.name}
+                    modelUrl={studioCar.modelUrl}
                     bodyStyle={studioCar.bodyStyle}
                     colorHex={studioColorHex}
                     autoRotate={autoRotate}

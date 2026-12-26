@@ -28,6 +28,7 @@ export interface CarItem {
   city?: string | null;
   ownerType?: string | null;
   imageUrl: string;
+  modelUrl: string;
   featured: boolean;
   inStock: boolean;
   colors: CarColor[];

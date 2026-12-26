@@ -21,6 +21,7 @@ export const DEFAULT_CARS: CarItem[] = [
     fuel: "Petrol / Diesel",
     seating: 5,
     imageUrl: "/cars/creta.jpg",
+    modelUrl: "/models/suv-mainstream.glb",
     featured: true,
     inStock: true,
     colors: [
@@ -51,6 +52,7 @@ export const DEFAULT_CARS: CarItem[] = [
     fuel: "100% Electric",
     seating: 5,
     imageUrl: "/cars/nexon-ev.jpg",
+    modelUrl: "/models/suv-mainstream.glb",
     featured: true,
     inStock: true,
     colors: [
@@ -81,6 +83,7 @@ export const DEFAULT_CARS: CarItem[] = [
     fuel: "Petrol / Diesel",
     seating: 7,
     imageUrl: "/cars/xuv700.jpg",
+    modelUrl: "/models/offroad-mainstream.glb",
     featured: true,
     inStock: true,
     colors: [
@@ -111,6 +114,7 @@ export const DEFAULT_CARS: CarItem[] = [
     fuel: "Strong Hybrid",
     seating: 5,
     imageUrl: "/cars/grand-vitara.jpg",
+    modelUrl: "/models/suv-mainstream.glb",
     featured: false,
     inStock: true,
     colors: [
@@ -141,6 +145,7 @@ export const DEFAULT_CARS: CarItem[] = [
     fuel: "2.8L Diesel",
     seating: 7,
     imageUrl: "/cars/fortuner.jpg",
+    modelUrl: "/models/offroad-mainstream.glb",
     featured: true,
     inStock: true,
     colors: [
@@ -171,6 +176,7 @@ export const DEFAULT_CARS: CarItem[] = [
     fuel: "TwinPower Turbo Petrol",
     seating: 5,
     imageUrl: "/cars/bmw-3.jpg",
+    modelUrl: "/models/sedan-mainstream.glb",
     featured: true,
     inStock: true,
     colors: [
@@ -201,6 +207,7 @@ export const DEFAULT_CARS: CarItem[] = [
     fuel: "100% Electric",
     seating: 5,
     imageUrl: "/cars/byd-seal.jpg",
+    modelUrl: "/models/2024_xiaomi_su7_max.glb",
     featured: true,
     inStock: true,
     colors: [
@@ -234,6 +241,7 @@ export const DEFAULT_CARS: CarItem[] = [
     city: "Mumbai",
     ownerType: "1st Owner",
     imageUrl: "/cars/glc-used.jpg",
+    modelUrl: "/models/2025_mercedes-benz_g-class_amg_g_63.glb",
     featured: false,
     inStock: true,
     colors: [
@@ -276,6 +284,14 @@ function normalizeHighlights(value: unknown): string[] {
     return value.filter((item): item is string => typeof item === "string");
   }
   return [];
+}
+
+function resolveModelUrl(slug: string, bodyStyle: CarBodyStyle): string {
+  const matched = DEFAULT_CARS.find((c) => c.slug === slug)?.modelUrl;
+  if (matched) return matched;
+  if (bodyStyle === "sports") return "/models/2024_xiaomi_su7_max.glb";
+  if (bodyStyle === "sedan") return "/models/sedan-mainstream.glb";
+  return "/models/suv-mainstream.glb";
 }
 
 function normalizeImageUrl(slug: string, rawUrl: string): string {
@@ -338,6 +354,7 @@ export async function getShowroomCars(): Promise<{
       city: row.city,
       ownerType: row.ownerType,
       imageUrl: normalizeImageUrl(row.slug, row.imageUrl),
+      modelUrl: resolveModelUrl(row.slug, normalizeBodyStyle(row.bodyStyle)),
       featured: row.featured,
       inStock: row.inStock,
       colors: normalizeColors(row.colors),
