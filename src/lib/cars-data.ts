@@ -3,254 +3,226 @@ import { getPrisma } from "./prisma";
 
 export const DEFAULT_CARS: CarItem[] = [
   {
-    id: "hyundai-creta-sxo",
-    slug: "hyundai-creta-sxo",
-    name: "Hyundai Creta SX(O)",
-    brand: "Hyundai",
+    id: "audi-q3-technology",
+    slug: "audi-q3-technology",
+    name: "Audi Q3 Technology",
+    brand: "Audi",
     year: 2026,
     condition: "NEW",
     category: "SUV",
     bodyStyle: "suv",
-    price: 1099000,
-    priceLabel: "₹10.99 - 20.15 Lakh",
-    horsepower: 158,
-    acceleration: "8.9s",
-    rangeOrMpg: "18.4 kmpl",
-    drivetrain: "FWD",
-    transmission: "7-Speed DCT / 6-MT",
-    fuel: "Petrol / Diesel",
+    price: 4489000,
+    priceLabel: "₹44.89 - 55.64 Lakh",
+    horsepower: 190,
+    acceleration: "7.3s",
+    rangeOrMpg: "14.93 kmpl",
+    drivetrain: "quattro AWD",
+    transmission: "7-Speed S tronic",
+    fuel: "2.0L TFSI Petrol",
     seating: 5,
-    imageUrl: "/cars/creta.jpg",
+    imageUrl: "/cars/audi-q3.jpg",
     modelUrl: "/models/suv-mainstream.glb",
     featured: true,
     inStock: true,
     colors: [
-      { name: "Atlas White", hex: "#e2e8f0" },
-      { name: "Abyss Black", hex: "#1e293b" },
-      { name: "Robust Emerald", hex: "#0f766e" }
+      { name: "Glacier White", hex: "#e2e8f0" },
+      { name: "Navarra Blue", hex: "#1d4ed8" },
+      { name: "Mythos Black", hex: "#1e293b" }
     ],
-    highlights: ["Level 2 ADAS", "Dual 10.25\" Screens", "Panoramic Sunroof", "Ventilated Seats"],
+    highlights: ["quattro All-Wheel Drive", "Audi Virtual Cockpit", "Panoramic Sunroof", "SONOS 3D Sound"],
     description:
-      "India's best-selling midsize SUV featuring Level 2 ADAS, Bose 8-speaker audio, panoramic sunroof, and turbo-petrol performance."
+      "Refined luxury compact SUV with signature quattro AWD grip, Matrix LED headlamps, panoramic glass roof, and 190 BHP turbo-petrol performance."
   },
   {
-    id: "tata-nexon-ev",
-    slug: "tata-nexon-ev",
-    name: "Tata Nexon EV Empowered+",
-    brand: "Tata Motors",
+    id: "xiaomi-su7-max",
+    slug: "xiaomi-su7-max",
+    name: "Xiaomi SU7 Max EV",
+    brand: "Xiaomi EV",
     year: 2026,
     condition: "NEW",
     category: "Electric",
-    bodyStyle: "suv",
-    price: 1249000,
-    priceLabel: "₹12.49 - 17.19 Lakh",
-    horsepower: 143,
-    acceleration: "8.9s",
-    rangeOrMpg: "465 km Range",
-    drivetrain: "FWD Electric",
-    transmission: "Single-Speed Auto",
+    bodyStyle: "sports",
+    price: 4250000,
+    priceLabel: "₹42.50 Lakh (Est. Import)",
+    horsepower: 663,
+    acceleration: "2.78s",
+    rangeOrMpg: "800 km CLTC",
+    drivetrain: "Dual-Motor AWD",
+    transmission: "Single-Speed Direct",
     fuel: "100% Electric",
     seating: 5,
-    imageUrl: "/cars/nexon-ev.jpg",
-    modelUrl: "/models/suv-mainstream.glb",
+    imageUrl: "/cars/xiaomi-su7.jpg",
+    modelUrl: "/models/2024_xiaomi_su7_max.glb",
     featured: true,
     inStock: true,
     colors: [
-      { name: "Empowered Oxide", hex: "#0d9488" },
-      { name: "Pristine White", hex: "#f1f5f9" },
-      { name: "Intensi Teal", hex: "#0284c7" }
+      { name: "Aqua Blue", hex: "#0284c7" },
+      { name: "Mineral Gray", hex: "#475569" },
+      { name: "Olive Green", hex: "#0f766e" }
     ],
-    highlights: ["5-Star Bharat NCAP", "45 kWh Battery", "V2L Vehicle-to-Load", "360° Camera"],
+    highlights: ["0-100 in 2.78s", "101 kWh Qilin Battery", "800V HyperCharge", "Active Rear Wing"],
     description:
-      "5-Star Bharat NCAP certified electric SUV with Arcade.ev infotainment, fast DC charging (10-80% in 40 min), and V2V/V2L power."
+      "Aerodynamic 800V electric sports fastback delivering supercar 2.78s acceleration, Brembo 4-piston brakes, and 800 km long-distance range."
   },
   {
-    id: "mahindra-xuv700",
-    slug: "mahindra-xuv700",
-    name: "Mahindra XUV700 AX7L",
-    brand: "Mahindra",
+    id: "jeep-wrangler-rubicon",
+    slug: "jeep-wrangler-rubicon",
+    name: "Jeep Wrangler Rubicon 392",
+    brand: "Jeep",
     year: 2026,
     condition: "NEW",
     category: "SUV",
     bodyStyle: "suv",
-    price: 1399000,
-    priceLabel: "₹13.99 - 25.14 Lakh",
-    horsepower: 197,
-    acceleration: "8.4s",
-    rangeOrMpg: "16.5 kmpl",
-    drivetrain: "AWD / FWD",
-    transmission: "6-Speed Torque Converter",
-    fuel: "Petrol / Diesel",
-    seating: 7,
-    imageUrl: "/cars/xuv700.jpg",
-    modelUrl: "/models/offroad-mainstream.glb",
-    featured: true,
-    inStock: true,
-    colors: [
-      { name: "Midnight Black", hex: "#1d4ed8" },
-      { name: "Everest White", hex: "#cbd5e1" },
-      { name: "Blaze Red", hex: "#b91c1c" }
-    ],
-    highlights: ["7-Seater Luxury", "200 PS mStallion", "Skyroof Panoramic", "Sony 3D Audio"],
-    description:
-      "Flagship 7-seater SUV combining mStallion 200 PS performance, AdrenoX connected cabin, and available All-Wheel Drive."
-  },
-  {
-    id: "maruti-grand-vitara",
-    slug: "maruti-grand-vitara",
-    name: "Maruti Grand Vitara Alpha+",
-    brand: "Maruti Suzuki",
-    year: 2026,
-    condition: "NEW",
-    category: "SUV",
-    bodyStyle: "suv",
-    price: 1099000,
-    priceLabel: "₹10.99 - 19.93 Lakh",
-    horsepower: 114,
-    acceleration: "10.2s",
-    rangeOrMpg: "27.97 kmpl",
-    drivetrain: "AllGrip AWD / FWD",
-    transmission: "e-CVT Strong Hybrid",
-    fuel: "Strong Hybrid",
+    price: 7165000,
+    priceLabel: "₹67.65 - 71.65 Lakh",
+    horsepower: 268,
+    acceleration: "6.9s",
+    rangeOrMpg: "12.1 kmpl",
+    drivetrain: "Rock-Trac 4x4",
+    transmission: "8-Speed Automatic",
+    fuel: "2.0L Turbo Petrol",
     seating: 5,
-    imageUrl: "/cars/grand-vitara.jpg",
-    modelUrl: "/models/suv-mainstream.glb",
-    featured: false,
-    inStock: true,
-    colors: [
-      { name: "Splendid Silver", hex: "#94a3b8" },
-      { name: "Nexa Blue", hex: "#1e40af" },
-      { name: "Opulent Red", hex: "#dc2626" }
-    ],
-    highlights: ["27.97 kmpl Hybrid", "Head-Up Display", "Suzuki AllGrip AWD", "Wireless CarPlay"],
-    description:
-      "Ultra-efficient strong hybrid SUV built for Indian cities and highways with EV-only silent cruising and panoramic sunroof."
-  },
-  {
-    id: "toyota-fortuner-legender",
-    slug: "toyota-fortuner-legender",
-    name: "Toyota Fortuner Legender",
-    brand: "Toyota",
-    year: 2026,
-    condition: "NEW",
-    category: "SUV",
-    bodyStyle: "suv",
-    price: 4366000,
-    priceLabel: "₹33.43 - 51.44 Lakh",
-    horsepower: 201,
-    acceleration: "9.8s",
-    rangeOrMpg: "14.2 kmpl",
-    drivetrain: "4x4 Low-Range",
-    transmission: "6-Speed Automatic",
-    fuel: "2.8L Diesel",
-    seating: 7,
-    imageUrl: "/cars/fortuner.jpg",
-    modelUrl: "/models/offroad-mainstream.glb",
+    imageUrl: "/cars/jeep-wrangler.jpg",
+    modelUrl: "/models/2023_jeep_wrangler_rubicon_392_20th_anniversary.glb",
     featured: true,
     inStock: true,
     colors: [
-      { name: "Attitude Black", hex: "#111827" },
-      { name: "Platinum White", hex: "#e2e8f0" },
-      { name: "Sparkling Bronze", hex: "#78350f" }
+      { name: "Firecracker Red", hex: "#dc2626" },
+      { name: "Bright White", hex: "#f1f5f9" },
+      { name: "Sarge Green", hex: "#14532d" }
     ],
-    highlights: ["500 Nm Torque", "4x4 Diff Lock", "JBL 11-Speaker", "Kick-Sensor Tailgate"],
+    highlights: ["Trail Rated 4x4", "Front/Rear Tru-Lok", "Removable Roof Panels", "12.3\" Uconnect 5"],
     description:
-      "India's undisputed full-size 7-seater SUV benchmark with 500 Nm 2.8L diesel engine, ladder-frame toughness, and unmatched resale."
+      "Trail-rated off-road icon engineered with heavy-duty Dana 44 axles, electronic sway-bar disconnect, and open-air removable top."
   },
   {
-    id: "bmw-3-series-gl",
-    slug: "bmw-3-series-gl",
-    name: "BMW 3 Series Gran Limousine",
+    id: "bmw-m2-competition",
+    slug: "bmw-m2-competition",
+    name: "BMW M2 Competition (G87)",
     brand: "BMW",
     year: 2026,
     condition: "NEW",
     category: "Sedan",
     bodyStyle: "sedan",
-    price: 6060000,
-    priceLabel: "₹60.60 Lakh",
-    horsepower: 255,
-    acceleration: "6.2s",
-    rangeOrMpg: "15.3 kmpl",
-    drivetrain: "Rear-Wheel Drive",
-    transmission: "8-Speed Steptronic",
-    fuel: "TwinPower Turbo Petrol",
-    seating: 5,
-    imageUrl: "/cars/bmw-3.jpg",
+    price: 10300000,
+    priceLabel: "₹1.03 Cr",
+    horsepower: 460,
+    acceleration: "4.1s",
+    rangeOrMpg: "10.1 kmpl",
+    drivetrain: "M Rear-Wheel Drive",
+    transmission: "8-Speed M Steptronic",
+    fuel: "3.0L TwinPower Inline-6",
+    seating: 4,
+    imageUrl: "/cars/bmw-m2.jpg",
     modelUrl: "/models/sedan-mainstream.glb",
     featured: true,
     inStock: true,
     colors: [
-      { name: "Tanzanite Blue", hex: "#1d4ed8" },
-      { name: "Mineral White", hex: "#f1f5f9" },
-      { name: "Carbon Black", hex: "#1f2937" }
+      { name: "Zandvoort Blue", hex: "#38bdf8" },
+      { name: "Toronto Red", hex: "#dc2626" },
+      { name: "Black Sapphire", hex: "#1e293b" }
     ],
-    highlights: ["Long-Wheelbase Rear", "Curved Display OS 8.5", "Harman Kardon", "M Sport Package"],
+    highlights: ["460 BHP Twin-Turbo I6", "Carbon Bucket Seats", "Active M Differential", "M Drift Analyser"],
     description:
-      "Extended-wheelbase luxury sport sedan crafted for executive rear legroom and razor-sharp Rear-Wheel Drive dynamics."
+      "Pure rear-wheel-drive performance coupe featuring flared M arches, M Carbon roof, and 460 BHP straight-six twin-turbo punch."
   },
   {
-    id: "byd-seal-performance",
-    slug: "byd-seal-performance",
-    name: "BYD Seal Performance AWD",
-    brand: "BYD",
+    id: "mercedes-amg-g63",
+    slug: "mercedes-amg-g63",
+    name: "Mercedes-Benz AMG G 63",
+    brand: "Mercedes-Benz",
     year: 2026,
     condition: "NEW",
-    category: "Electric",
-    bodyStyle: "sports",
-    price: 5300000,
-    priceLabel: "₹41.00 - 53.00 Lakh",
-    horsepower: 523,
-    acceleration: "3.8s",
-    rangeOrMpg: "580 km Range",
-    drivetrain: "Dual-Motor AWD",
-    transmission: "Single-Speed Direct",
-    fuel: "100% Electric",
+    category: "SUV",
+    bodyStyle: "suv",
+    price: 36000000,
+    priceLabel: "₹3.60 Cr",
+    horsepower: 577,
+    acceleration: "4.4s",
+    rangeOrMpg: "8.5 kmpl",
+    drivetrain: "AMG Performance 4MATIC",
+    transmission: "9G-TRONIC Speedshift",
+    fuel: "4.0L V8 Biturbo",
     seating: 5,
-    imageUrl: "/cars/byd-seal.jpg",
-    modelUrl: "/models/2024_xiaomi_su7_max.glb",
+    imageUrl: "/cars/mercedes-g63.jpg",
+    modelUrl: "/models/2025_mercedes-benz_g-class_amg_g_63.glb",
     featured: true,
     inStock: true,
     colors: [
-      { name: "Crimson Red", hex: "#dc2626" },
-      { name: "Atlantis Gray", hex: "#475569" },
-      { name: "Arctic Blue", hex: "#2563eb" }
+      { name: "Obsidian Matte", hex: "#1e293b" },
+      { name: "Polar White", hex: "#e2e8f0" },
+      { name: "Emerald Green", hex: "#065f46" }
     ],
-    highlights: ["0-100 in 3.8s", "82.5 kWh Blade Battery", "Rotating 15.6\" Screen", "5-Star Euro NCAP"],
+    highlights: ["Handcrafted 4.0L V8", "3 Differential Locks", "Side-Exit Exhausts", "Burmester 3D Audio"],
     description:
-      "Supercar-quick electric sports sedan featuring cell-to-body Blade Battery safety and 580 km single-charge range."
+      "Iconic handcrafted V8 Biturbo G-Wagon blending unmistakable boxy presence, triple diff locks, and bespoke Nappa leather luxury."
   },
   {
-    id: "mercedes-glc-used-2023",
-    slug: "mercedes-glc-used-2023",
-    name: "Mercedes-Benz GLC 300 4MATIC",
-    brand: "Mercedes-Benz",
-    year: 2023,
+    id: "brabus-g900-rocket",
+    slug: "brabus-g900-rocket",
+    name: "Brabus G900 Rocket Edition",
+    brand: "Brabus",
+    year: 2025,
     condition: "USED",
     category: "SUV",
     bodyStyle: "suv",
-    price: 5850000,
-    priceLabel: "₹58.50 Lakh (Certified Used)",
-    horsepower: 258,
-    acceleration: "6.2s",
-    rangeOrMpg: "14.7 kmpl",
+    price: 42500000,
+    priceLabel: "₹4.25 Cr (Certified Used)",
+    horsepower: 888,
+    acceleration: "3.7s",
+    rangeOrMpg: "7.8 kmpl",
     drivetrain: "4MATIC AWD",
-    transmission: "9G-TRONIC Auto",
-    fuel: "Petrol Mild-Hybrid",
+    transmission: "9-Speed AMG Speedshift",
+    fuel: "4.5L Twin-Turbo V8",
     seating: 5,
-    mileageKm: 14200,
+    mileageKm: 4200,
     city: "Mumbai",
     ownerType: "1st Owner",
-    imageUrl: "/cars/glc-used.jpg",
-    modelUrl: "/models/2025_mercedes-benz_g-class_amg_g_63.glb",
+    imageUrl: "/cars/brabus-g900.jpg",
+    modelUrl: "/models/offroad-mainstream.glb",
     featured: false,
     inStock: true,
     colors: [
-      { name: "Selenite Grey", hex: "#64748b" },
-      { name: "Obsidian Black", hex: "#1e293b" }
+      { name: "Stealth Charcoal", hex: "#334155" },
+      { name: "Signature Black", hex: "#0f172a" }
     ],
-    highlights: ["200-Point Certified", "14,200 km Driven", "1st Owner Mumbai", "1-Year Warranty"],
+    highlights: ["900 PS Rocket V8", "Widestar Carbon Body", "4,200 km Mumbai", "24\" Forged Wheels"],
     description:
-      "CarDekho-style Certified Pre-Owned luxury SUV with full authorized service history, zero accident record, and 1-year powertrain warranty."
+      "Certified pre-owned collector's 900 PS Brabus Widestar flagship with exposed carbon aero, custom quilted cabin, and 1-year warranty."
+  },
+  {
+    id: "ferrari-458-italia",
+    slug: "ferrari-458-italia",
+    name: "Ferrari 458 Italia",
+    brand: "Ferrari",
+    year: 2022,
+    condition: "USED",
+    category: "Sedan",
+    bodyStyle: "sports",
+    price: 38500000,
+    priceLabel: "₹3.85 Cr (Certified Used)",
+    horsepower: 562,
+    acceleration: "3.4s",
+    rangeOrMpg: "7.5 kmpl",
+    drivetrain: "Rear-Wheel Drive",
+    transmission: "7-Speed F1 DCT",
+    fuel: "4.5L Naturally Aspirated V8",
+    seating: 2,
+    mileageKm: 8900,
+    city: "Delhi NCR",
+    ownerType: "1st Owner",
+    imageUrl: "/cars/ferrari-458.jpg",
+    modelUrl: "/models/ferrari.glb",
+    featured: true,
+    inStock: true,
+    colors: [
+      { name: "Rosso Corsa", hex: "#dc2626" },
+      { name: "Giallo Modena", hex: "#eab308" },
+      { name: "Nero Daytona", hex: "#1e293b" }
+    ],
+    highlights: ["9,000 RPM V8", "Pininfarina Styling", "Carbon Ceramic Brakes", "Delhi NCR Certified"],
+    description:
+      "Collector-grade mid-engine Ferrari V8 coupe with Pininfarina aerodynamics, 9,000 RPM redline, and full authorized service history."
   }
 ];
 
@@ -276,7 +248,7 @@ function normalizeColors(value: unknown): CarColor[] {
     );
     if (valid.length > 0) return valid;
   }
-  return [{ name: "Cobalt Blue", hex: "#2563eb" }];
+  return [{ name: "Glacier White", hex: "#e2e8f0" }];
 }
 
 function normalizeHighlights(value: unknown): string[] {
@@ -289,27 +261,17 @@ function normalizeHighlights(value: unknown): string[] {
 function resolveModelUrl(slug: string, bodyStyle: CarBodyStyle): string {
   const matched = DEFAULT_CARS.find((c) => c.slug === slug)?.modelUrl;
   if (matched) return matched;
-  if (bodyStyle === "sports") return "/models/2024_xiaomi_su7_max.glb";
+  if (bodyStyle === "sports") return "/models/ferrari.glb";
   if (bodyStyle === "sedan") return "/models/sedan-mainstream.glb";
   return "/models/suv-mainstream.glb";
 }
 
 function normalizeImageUrl(slug: string, rawUrl: string): string {
   const bySlug = DEFAULT_CARS.find((c) => c.slug === slug)?.imageUrl;
-  if (rawUrl.endsWith(".svg") && bySlug) {
-    return bySlug;
-  }
-  return rawUrl || bySlug || "/cars/creta.jpg";
+  return bySlug || rawUrl || "/cars/audi-q3.jpg";
 }
 
-const LEGACY_DEMO_SLUGS = new Set([
-  "apex-volt-gt",
-  "apex-terra-x7",
-  "apex-strada-rs",
-  "apex-aura-s",
-  "apex-ion-suv",
-  "apex-monarch-l"
-]);
+const VALID_SLUGS = new Set(DEFAULT_CARS.map((c) => c.slug));
 
 export async function getShowroomCars(): Promise<{
   cars: CarItem[];
@@ -326,13 +288,13 @@ export async function getShowroomCars(): Promise<{
       orderBy: [{ featured: "desc" }, { price: "asc" }]
     });
 
-    const realRows = rows.filter((row) => !LEGACY_DEMO_SLUGS.has(row.slug));
+    const exactRows = rows.filter((row) => VALID_SLUGS.has(row.slug));
 
-    if (realRows.length === 0) {
+    if (exactRows.length === 0) {
       return { cars: DEFAULT_CARS, source: "seed-fallback" };
     }
 
-    const mapped: CarItem[] = realRows.map((row) => ({
+    const mapped: CarItem[] = exactRows.map((row) => ({
       id: row.id,
       slug: row.slug,
       name: row.name,

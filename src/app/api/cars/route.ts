@@ -64,7 +64,7 @@ const createCarSchema = z.object({
   mileageKm: z.number().int().nonnegative().nullable().optional(),
   city: z.string().max(40).nullable().optional(),
   ownerType: z.string().max(30).nullable().optional(),
-  imageUrl: z.string().min(1).default("/cars/creta.jpg"),
+  imageUrl: z.string().min(1).default("/cars/audi-q3.jpg"),
   featured: z.boolean().default(false),
   colors: z
     .array(

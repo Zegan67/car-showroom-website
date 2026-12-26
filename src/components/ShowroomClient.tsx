@@ -36,9 +36,9 @@ interface ShowroomClientProps {
 const CATEGORIES = ["All", "SUV", "Electric", "Sedan"] as const;
 const BUDGET_RANGES = [
   { label: "All Budgets", value: "ALL" },
-  { label: "Under ₹15 Lakh", value: "UNDER_15L" },
-  { label: "₹15 – 45 Lakh", value: "15L_45L" },
-  { label: "Luxury ₹45 Lakh+", value: "ABOVE_45L" }
+  { label: "Under ₹50 Lakh", value: "UNDER_50L" },
+  { label: "₹50 Lakh – ₹1.5 Cr", value: "50L_150L" },
+  { label: "Exotic ₹1.5 Cr+", value: "ABOVE_150L" }
 ] as const;
 
 function getTodayIso(): string {
@@ -89,8 +89,8 @@ export default function ShowroomClient({ initialCars, dataSource }: ShowroomClie
 
   // EMI calculator state (INR)
   const [financeCarId, setFinanceCarId] = useState<string>(initialCars[0]?.id ?? "");
-  const [vehiclePrice, setVehiclePrice] = useState<number>(initialCars[0]?.price ?? 1099000);
-  const [downPayment, setDownPayment] = useState<number>(250000);
+  const [vehiclePrice, setVehiclePrice] = useState<number>(initialCars[0]?.price ?? 4489000);
+  const [downPayment, setDownPayment] = useState<number>(900000);
   const [loanTerm, setLoanTerm] = useState<number>(60);
   const [interestRate, setInterestRate] = useState<number>(8.5);
 
@@ -137,9 +137,9 @@ export default function ShowroomClient({ initialCars, dataSource }: ShowroomClie
       const matchesCat = category === "All" || car.category === category;
       const matchesBudget =
         budgetFilter === "ALL" ||
-        (budgetFilter === "UNDER_15L" && car.price <= 1500000) ||
-        (budgetFilter === "15L_45L" && car.price > 1500000 && car.price <= 4500000) ||
-        (budgetFilter === "ABOVE_45L" && car.price > 4500000);
+        (budgetFilter === "UNDER_50L" && car.price <= 5000000) ||
+        (budgetFilter === "50L_150L" && car.price > 5000000 && car.price <= 15000000) ||
+        (budgetFilter === "ABOVE_150L" && car.price > 15000000);
       const matchesSearch =
         !q ||
         car.name.toLowerCase().includes(q) ||
@@ -672,7 +672,7 @@ export default function ShowroomClient({ initialCars, dataSource }: ShowroomClie
                   type="search"
                   aria-label="Search cars"
                   className="input-control"
-                  placeholder="Search Creta, EV, BMW..."
+                  placeholder="Search Audi, BMW, Jeep, Ferrari..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -879,9 +879,9 @@ export default function ShowroomClient({ initialCars, dataSource }: ShowroomClie
                   <input
                     id="vehiclePrice"
                     type="range"
-                    min={500000}
-                    max={9000000}
-                    step={25000}
+                    min={2000000}
+                    max={50000000}
+                    step={100000}
                     value={vehiclePrice}
                     onChange={(e) => setVehiclePrice(Number(e.target.value))}
                   />
@@ -896,8 +896,8 @@ export default function ShowroomClient({ initialCars, dataSource }: ShowroomClie
                     id="downPayment"
                     type="range"
                     min={0}
-                    max={4500000}
-                    step={25000}
+                    max={25000000}
+                    step={100000}
                     value={emiStats.clampedDown}
                     onChange={(e) => setDownPayment(Number(e.target.value))}
                   />

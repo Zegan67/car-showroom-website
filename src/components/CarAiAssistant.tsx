@@ -21,10 +21,10 @@ interface CarAiAssistantProps {
 }
 
 const STARTER_PROMPTS = [
-  "Best SUV under ₹15 Lakh?",
-  "Compare Creta vs XUV700",
+  "Compare Audi Q3 vs Jeep Wrangler",
   "Which EV has the best range?",
-  "Monthly EMI for Fortuner?"
+  "On-road price of BMW M2?",
+  "Monthly EMI for Mercedes G63?"
 ];
 
 export default function CarAiAssistant({

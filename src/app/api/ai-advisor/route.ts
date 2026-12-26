@@ -117,12 +117,12 @@ function buildSmartReply(query: string, city: string, cars: CarItem[]): {
   if (q.includes("safe") || q.includes("ncap") || q.includes("airbag") || q.includes("adas")) {
     return {
       reply:
-        `Safety-focused highlights in our lineup:\n` +
-        `• Tata Nexon EV Empowered+ holds a 5-Star Bharat NCAP rating.\n` +
-        `• Hyundai Creta SX(O) & Mahindra XUV700 AX7L feature Level 2 ADAS (Autonomous Emergency Braking, Lane Keep Assist, Adaptive Cruise) plus 360° cameras.\n` +
-        `• BYD Seal holds a 5-Star Euro NCAP rating with structural Blade Battery protection.`,
+        `Safety & chassis highlights in our lineup:\n` +
+        `• Audi Q3 Technology features 6 airbags, quattro all-wheel grip, and electronic stability control.\n` +
+        `• Xiaomi SU7 Max includes high-rigidity steel-aluminum body structure, Brembo brakes, and full ADAS suite.\n` +
+        `• Mercedes-AMG G 63 & Jeep Wrangler Rubicon feature reinforced ladder-frame chassis and multi-terrain stability systems.`,
       suggestedCars: cars.filter((c) =>
-        ["tata-nexon-ev", "hyundai-creta-sxo", "byd-seal-performance"].includes(c.slug)
+        ["audi-q3-technology", "xiaomi-su7-max", "mercedes-amg-g63"].includes(c.slug)
       )
     };
   }
@@ -140,9 +140,9 @@ function buildSmartReply(query: string, city: string, cars: CarItem[]): {
   return {
     reply:
       `I'm your Apex AI Car Advisor! Ask me anything about:\n` +
-      `• Specific cars (Creta, Nexon EV, XUV700, Grand Vitara, Fortuner, BMW 3 Series, BYD Seal, Mercedes GLC)\n` +
+      `• Specific cars (Audi Q3, Xiaomi SU7 Max, Jeep Wrangler, BMW M2, Mercedes AMG G 63, Brabus G900, Ferrari 458)\n` +
       `• City on-road prices & monthly EMI in ${city}\n` +
-      `• Best SUVs under ₹15 Lakh, 7-seaters, EV range, or car comparisons!`,
+      `• SUVs, EV range, performance coupes, or side-by-side car comparisons!`,
     suggestedCars: cars.filter((c) => c.featured).slice(0, 2)
   };
 }

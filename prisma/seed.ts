@@ -4,21 +4,12 @@ import { DEFAULT_CARS } from "../src/lib/cars-data";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding Indian Car Showroom PostgreSQL database...");
+  console.log("Seeding exact-match 3D Car Showroom PostgreSQL database...");
 
-  // Remove old fictional demo vehicles if present from an earlier seed
+  const validSlugs = DEFAULT_CARS.map((c) => c.slug);
   await prisma.car.deleteMany({
     where: {
-      slug: {
-        in: [
-          "apex-volt-gt",
-          "apex-terra-x7",
-          "apex-strada-rs",
-          "apex-aura-s",
-          "apex-ion-suv",
-          "apex-monarch-l"
-        ]
-      }
+      slug: { notIn: validSlugs }
     }
   });
 
@@ -66,7 +57,7 @@ async function main() {
     });
   }
 
-  console.log(`Seeded ${DEFAULT_CARS.length} showroom vehicles successfully.`);
+  console.log(`Seeded ${DEFAULT_CARS.length} exact-match 3D vehicles successfully.`);
 }
 
 main()

@@ -31,155 +31,117 @@ export const NEWS_CATEGORIES: readonly ("All" | NewsCategory)[] = [
 
 export const AUTOMOTIVE_NEWS: NewsArticle[] = [
   {
-    id: "news-ev-boom-2026",
-    slug: "india-ev-suv-wave-2026-range-charging-guide",
-    title: "2026 Electric SUV Wave in India: Real-World Range & Fast-Charging Test",
+    id: "news-xiaomi-su7-ev",
+    slug: "xiaomi-su7-max-800v-electric-performance-sedan-review",
+    title: "Xiaomi SU7 Max EV: 0–100 km/h in 2.78s & 800V HyperCharging Tested",
     category: "EV & Tech",
     summary:
-      "We tested India's leading electric SUVs and sedans across city traffic and expressways to compare real-world range, DC fast-charging speeds, and state RTO incentives.",
+      "With dual-motor 663 BHP output and an 800 km CLTC battery pack, the Xiaomi SU7 Max showcases the future of long-range performance EVs.",
     content: [
-      "Electric vehicles in India have crossed an important tipping point in 2026. With battery packs ranging from 45 kWh in compact SUVs like the Tata Nexon EV to 82.5 kWh Blade Battery architectures in performance sedans such as the BYD Seal, highway range anxiety is steadily shrinking.",
-      "Across mixed urban and expressway driving, modern EVs consistently deliver 78% to 86% of their claimed MIDC/WLTP range when driven at 90–100 km/h with climate control set to 24°C.",
-      "Another major win for buyers is state road tax (RTO) savings. Several states including Delhi, Maharashtra, and Karnataka continue to offer reduced registration fees for zero-emission cars, making the on-road price difference between an EV and a top-spec automatic SUV smaller than ever."
+      "The Xiaomi SU7 Max brings supercar acceleration to a sleek four-door electric fastback. Its 101 kWh Qilin battery supports 800V ultra-fast charging, adding over 450 km of range in just 15 minutes.",
+      "Aerodynamic active rear wing engineering reduces drag to 0.195 Cd, keeping highway cruising whisper-quiet and efficient.",
+      "Inside our 3D Showroom Studio, you can inspect the SU7 Max from every angle and compare its monthly EMI against European luxury sedans."
     ],
     author: "Aarav Mehta — EV Editor",
-    publishedAt: "2026-12-03",
+    publishedAt: "2026-12-20",
     readTime: "4 min read",
-    imageUrl: "/cars/nexon-ev.jpg",
+    imageUrl: "/cars/xiaomi-su7.jpg",
     featured: true,
-    tags: ["EV", "Charging", "Nexon EV", "BYD Seal"]
+    tags: ["EV", "Xiaomi SU7", "800V Charging"]
   },
   {
-    id: "news-creta-vs-xuv700",
-    slug: "hyundai-creta-vs-mahindra-xuv700-family-comparison",
-    title: "Hyundai Creta SX(O) vs Mahindra XUV700 AX7L: Which SUV Fits Your Family?",
+    id: "news-audi-q3-vs-jeep-wrangler",
+    slug: "audi-q3-technology-vs-jeep-wrangler-rubicon-india",
+    title: "Audi Q3 quattro vs Jeep Wrangler Rubicon: City Luxury vs True 4x4",
     category: "Reviews",
     summary:
-      "Both dominate Indian family garages, yet serve different priorities. Here is how cabin space, ADAS Level 2 tuning, ride comfort, and running costs compare.",
+      "Comparing two popular luxury SUVs in India—Audi's refined daily quattro crossover against Jeep's unstoppable Rock-Trac 4x4 icon.",
     content: [
-      "Shoppers with a ₹18–25 Lakh budget frequently narrow their shortlist down to the top-spec Hyundai Creta SX(O) and mid-to-top variants of the Mahindra XUV700.",
-      "The Creta shines as a nimble, easy-to-park urban SUV with ventilated front seats, crisp dual 10.25-inch displays, and effortless 7-speed DCT city manners.",
-      "Step up to the XUV700 AX7L if you frequently travel with 6 or 7 passengers or want 200 PS highway punch and optional All-Wheel Drive. Its longer wheelbase delivers superior high-speed stability on expressways."
+      "Buyers shopping between ₹45 Lakh and ₹72 Lakh often debate whether to pick an everyday European luxury crossover like the Audi Q3 Technology or a dedicated off-roader like the Jeep Wrangler Rubicon.",
+      "The Audi Q3 excels in metro traffic and highway smoothness with its 7-speed S tronic dual-clutch gearbox, SONOS 3D audio, and 190 BHP TFSI engine.",
+      "The Wrangler Rubicon answers the call of mountain trails and water crossings with Dana 44 solid axles, electronic sway-bar disconnect, and removable roof panels."
     ],
     author: "Neha Kulkarni — Road Test Lead",
-    publishedAt: "2026-12-02",
+    publishedAt: "2026-12-18",
     readTime: "5 min read",
-    imageUrl: "/cars/creta.jpg",
+    imageUrl: "/cars/audi-q3.jpg",
     featured: true,
-    tags: ["Comparison", "Creta", "XUV700", "SUV"]
+    tags: ["Comparison", "Audi Q3", "Jeep Wrangler", "SUV"]
   },
   {
-    id: "news-bharat-ncap-safety",
-    slug: "bharat-ncap-6-airbags-adas-safety-norms-india",
-    title: "Bharat NCAP & Level 2 ADAS: Why Safety Is Now Top Priority for Indian Buyers",
-    category: "Industry & Policy",
-    summary:
-      "Six airbags, electronic stability control, and 5-star crash ratings are transforming entry and midsize segments across India.",
-    content: [
-      "Safety ratings have moved from fine print to headline decision criteria in Indian car showrooms. With Bharat NCAP testing protocols aligned to global standards, buyers actively check adult and child occupant protection scores before booking.",
-      "Meanwhile, Level 2 ADAS suites—offering autonomous emergency braking, lane keep assist, and adaptive cruise control—have trickled down into ₹15–25 Lakh SUVs.",
-      "Dealerships report that over 65% of buyers now ask specifically about high-strength steel structure, ISOFIX mounts, and 360-degree blind-spot cameras during test drives."
-    ],
-    author: "Vikram Rao — Industry Desk",
-    publishedAt: "2026-11-30",
-    readTime: "3 min read",
-    imageUrl: "/cars/xuv700.jpg",
-    featured: false,
-    tags: ["Bharat NCAP", "ADAS", "Safety"]
-  },
-  {
-    id: "news-strong-hybrid-mileage",
-    slug: "strong-hybrid-cars-27kmpl-highway-city-efficiency",
-    title: "Strong Hybrid SUVs Explained: How They Achieve 27+ kmpl Without Plugging In",
-    category: "EV & Tech",
-    summary:
-      "Self-charging strong hybrids like the Maruti Grand Vitara bridge the gap between petrol convenience and EV-like city fuel economy.",
-    content: [
-      "For drivers who log heavy city miles without dedicated home charging, strong hybrid powertrains offer an ideal middle path. By recovering braking energy into a compact lithium-ion battery, the vehicle runs purely on electric drive at low urban speeds.",
-      "In bumper-to-bumper metro traffic, strong hybrids can deliver over 25 kmpl—often beating diesel economy while remaining whisper-quiet.",
-      "Combined with smooth e-CVT transmissions, hybrids keep maintenance straightforward with no external charging cables required."
-    ],
-    author: "Riya Sen — Tech & Powertrain",
-    publishedAt: "2026-11-28",
-    readTime: "4 min read",
-    imageUrl: "/cars/grand-vitara.jpg",
-    featured: false,
-    tags: ["Hybrid", "Mileage", "Grand Vitara"]
-  },
-  {
-    id: "news-luxury-sedan-vs-suv",
-    slug: "bmw-3-series-gran-limousine-vs-luxury-suvs",
-    title: "Executive Luxury in 2026: Long-Wheelbase Sedans Still Outshine SUVs on Comfort",
+    id: "news-amg-g63-icon",
+    slug: "mercedes-amg-g63-handcrafted-v8-biturbo-india",
+    title: "Mercedes-Benz AMG G 63: Why the Handcrafted V8 G-Wagon Rules Luxury Garages",
     category: "Launches",
     summary:
-      "While SUVs dominate sales charts, stretched luxury sedans like the BMW 3 Series Gran Limousine offer unmatched rear lounge legroom and sharp handling.",
+      "Triple differential locks, side-exit V8 exhausts, and bespoke Nappa leather keep the AMG G 63 at the pinnacle of luxury SUVs in India.",
     content: [
-      "Chauffeur-driven executives and driving enthusiasts alike continue to gravitate toward long-wheelbase luxury sedans around the ₹60 Lakh mark.",
-      "Lower center of gravity gives the BMW 3 Series Gran Limousine flatter cornering and composed highway ride quality compared to taller crossovers, while the extended wheelbase frees up generous rear knee room.",
-      "Curved dual displays, wireless smartphone integration, and Harman Kardon acoustics round out an unmistakable cabin experience."
+      "Few vehicles command instant recognition across Mumbai, Delhi, and Bengaluru like the Mercedes-AMG G 63.",
+      "Built around a 4.0-liter handcrafted V8 biturbo engine producing 577 BHP, it sprints from 0 to 100 km/h in 4.4 seconds despite genuine ladder-frame off-road hardware.",
+      "Inside, Burmester 3D surround sound and dual widescreen cockpit displays elevate long journeys to first-class comfort."
     ],
     author: "Kabir Malhotra — Luxury Desk",
-    publishedAt: "2026-11-25",
+    publishedAt: "2026-12-15",
     readTime: "4 min read",
-    imageUrl: "/cars/bmw-3.jpg",
+    imageUrl: "/cars/mercedes-g63.jpg",
     featured: false,
-    tags: ["BMW", "Luxury Sedan", "Launches"]
+    tags: ["Mercedes", "AMG G63", "V8"]
   },
   {
-    id: "news-used-luxury-checklist",
-    slug: "certified-used-luxury-car-buying-checklist-india",
-    title: "Buying a Certified Used Luxury Car in India? Check These 7 Must-Verify Points",
-    category: "Buying Guides",
-    summary:
-      "Save 25–40% off new on-road prices on 2–3 year old Mercedes, BMW, or Toyota SUVs by following this inspection and RC verification checklist.",
-    content: [
-      "A 2-to-3-year-old certified pre-owned luxury SUV—like a 2023 Mercedes-Benz GLC with under 20,000 km—lets buyers enjoy flagship refinement while avoiding steep first-year depreciation.",
-      "Always verify authorized service center records, check insurance claim history for flood or structural repairs, inspect tire manufacturing date codes, and confirm Hypothecation/NOC clearance before RC transfer.",
-      "Choosing a 200-point certified showroom unit with a minimum 1-year powertrain warranty protects you against unexpected electronic or suspension bills."
-    ],
-    author: "Siddharth Joshi — Pre-Owned Expert",
-    publishedAt: "2026-11-21",
-    readTime: "5 min read",
-    imageUrl: "/cars/glc-used.jpg",
-    featured: false,
-    tags: ["Used Cars", "Buying Guide", "Mercedes GLC"]
-  },
-  {
-    id: "news-fortuner-touring",
-    slug: "toyota-fortuner-legender-long-distance-reliability",
-    title: "Why the Toyota Fortuner Legender Remains India's King of Long-Distance Touring",
+    id: "news-bmw-m2-g87",
+    slug: "bmw-m2-competition-g87-rear-wheel-drive-india",
+    title: "BMW M2 Competition (G87): 460 BHP Pure Rear-Wheel-Drive Driving Thrill",
     category: "Reviews",
     summary:
-      "From mountain passes to highway marathons, 500 Nm of diesel torque and ladder-frame durability keep the Fortuner in a league of its own.",
+      "Compact proportions, flared M fenders, and a 3.0L twin-turbo inline-six make the G87 BMW M2 one of the purest driver's cars on sale.",
     content: [
-      "Few vehicles hold value in India quite like the Toyota Fortuner. Its 2.8-liter turbo-diesel engine produces 500 Nm of effortless torque, making steep inclines and full 7-passenger luggage loads feel unstrained.",
-      "With selectable 4x4 low-range gearing and high ground clearance, bad rural roads and monsoon waterlogging rarely slow it down.",
-      "Strong after-sales support across tier-1, tier-2, and tier-3 cities completes its appeal as a 10-year ownership companion."
+      "At ₹1.03 Crore ex-showroom, the BMW M2 Competition delivers authentic M division engineering in a compact footprint.",
+      "Power comes from a 3.0-liter twin-turbocharged inline-six paired with an 8-speed M Steptronic transmission and an Active M Differential.",
+      "With carbon bucket seats and M Drift Analyser telemetry, it shines equally on weekend canyon roads and track days."
     ],
-    author: "Neha Kulkarni — Road Test Lead",
-    publishedAt: "2026-11-18",
+    author: "Vikram Rao — Performance Desk",
+    publishedAt: "2026-12-12",
     readTime: "4 min read",
-    imageUrl: "/cars/fortuner.jpg",
+    imageUrl: "/cars/bmw-m2.jpg",
     featured: false,
-    tags: ["Fortuner", "4x4", "Diesel", "Touring"]
+    tags: ["BMW M2", "Performance", "Coupe"]
   },
   {
-    id: "news-byd-seal-performance",
-    slug: "byd-seal-performance-awd-electric-sport-sedan-review",
-    title: "BYD Seal Performance AWD: 0–100 km/h in 3.8s & 580 km Range Tested",
-    category: "Launches",
+    id: "news-used-exotic-checklist",
+    slug: "certified-pre-owned-ferrari-brabus-buying-guide-india",
+    title: "Buying a Certified Used Supercar or Brabus SUV in India: 7-Point Checklist",
+    category: "Buying Guides",
     summary:
-      "Dual-motor electric torque meets sleek fastback aerodynamics in one of India's quickest electric sedans under ₹55 Lakh.",
+      "From carbon-ceramic brake wear checks to service history verification, here is how collectors buy pre-owned Ferrari and Brabus models safely.",
     content: [
-      "Delivering 523 BHP through dual motors, the BYD Seal Performance AWD brings genuine supercar acceleration to a practical four-door electric sedan.",
-      "Its structural Cell-to-Body Blade Battery lowers the floor height while improving torsional rigidity and thermal safety.",
-      "With up to 580 km claimed range and a rotating 15.6-inch central touchscreen, it stands out as a compelling alternative to traditional European luxury sedans."
+      "Pre-owned exotic vehicles like the Ferrari 458 Italia and Brabus G900 Rocket Edition offer immediate delivery and avoided first-year depreciation.",
+      "Always inspect authorized dealer service logs, verify telemetry ECU health, measure carbon-ceramic rotor wear, and confirm clean insurance & hypothecation records.",
+      "Every certified used unit in our showroom undergoes a 200-point diagnostic inspection before entering inventory."
     ],
-    author: "Aarav Mehta — EV Editor",
-    publishedAt: "2026-11-14",
-    readTime: "4 min read",
-    imageUrl: "/cars/byd-seal.jpg",
+    author: "Siddharth Joshi — Pre-Owned Expert",
+    publishedAt: "2026-12-08",
+    readTime: "5 min read",
+    imageUrl: "/cars/ferrari-458.jpg",
     featured: false,
-    tags: ["BYD Seal", "EV", "Performance"]
+    tags: ["Used Cars", "Ferrari 458", "Brabus G900"]
+  },
+  {
+    id: "news-bharat-ncap-ev-policy",
+    slug: "state-rto-tax-benefits-luxury-evs-india-2026",
+    title: "2026 State RTO Road Tax & Luxury EV Policy: How Buyers Save Lakhs On-Road",
+    category: "Industry & Policy",
+    summary:
+      "Understanding city-by-city RTO road tax rules in Delhi NCR, Mumbai, and Bengaluru helps buyers save significantly on on-road prices.",
+    content: [
+      "On-road car pricing in India varies noticeably between states due to road tax slabs—ranging from around 8–10% in Ahmedabad and Delhi NCR up to 17% in Karnataka.",
+      "Many states continue offering reduced registration fees for electric vehicles, narrowing the on-road price gap between high-performance EVs and petrol rivals.",
+      "Use the City Selector at the top of our showroom to preview estimated RTO tax and on-road breakup across 8 major Indian cities."
+    ],
+    author: "Riya Sen — Policy & Tax",
+    publishedAt: "2026-12-05",
+    readTime: "3 min read",
+    imageUrl: "/cars/jeep-wrangler.jpg",
+    featured: false,
+    tags: ["RTO Tax", "On-Road Price", "EV Policy"]
   }
 ];

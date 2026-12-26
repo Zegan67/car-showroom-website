@@ -104,18 +104,11 @@ export async function POST() {
       );
     `);
 
-    // Remove legacy demo vehicles and upsert the 8 real showroom vehicles
+    // Remove outdated demo vehicles not in the current exact-match lineup
     await prisma.car.deleteMany({
       where: {
         slug: {
-          in: [
-            "apex-volt-gt",
-            "apex-terra-x7",
-            "apex-strada-rs",
-            "apex-aura-s",
-            "apex-ion-suv",
-            "apex-monarch-l"
-          ]
+          notIn: DEFAULT_CARS.map((c) => c.slug)
         }
       }
     });
